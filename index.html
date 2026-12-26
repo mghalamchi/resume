@@ -108,12 +108,6 @@
             color: var(--text-main);
         }
         .btn-secondary:hover { background: #475569; }
-        .btn-outline {
-            background: transparent;
-            border: 1px solid var(--accent);
-            color: var(--accent);
-            grid-column: span 2;
-        }
         .tabs {
             display: flex;
             gap: 8px;
@@ -198,41 +192,6 @@
             font-size: 0.8rem;
             color: #e2e8f0;
         }
-        .modal {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.88);
-            backdrop-filter: blur(4px);
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-            padding: 20px;
-        }
-        .modal-content {
-            background: #ffffff;
-            color: #0f172a;
-            padding: 24px;
-            border-radius: 20px;
-            text-align: center;
-            max-width: 320px;
-            width: 100%;
-        }
-        .modal-content img {
-            width: 220px;
-            height: 220px;
-            margin: 12px auto;
-            display: block;
-        }
-        .close-btn {
-            margin-top: 12px;
-            background: #0f172a;
-            color: white;
-            padding: 8px 20px;
-            border-radius: 10px;
-            border: none;
-            cursor: pointer;
-        }
     </style>
 </head>
 <body>
@@ -243,7 +202,6 @@
         <div class="subtitle">کارشناس پشتیبانی سامانه‌ها و عملیات | IT Helpdesk سازمانی</div>
         <div class="badges">
             <span>سابقه: حدود ۸ سال</span>
-            <span>حقوق درخواستی: ۳۵–۴۵ میلیون</span>
             <span>شناسه جاب‌ویژن: J۷-۹۷۳۱۲۲۹۸</span>
             <span>بروزرسانی: ۳ دی ۱۴۰۵</span>
         </div>
@@ -253,7 +211,6 @@
             <a href="https://www.linkedin.com/in/mohammadghalamchi" target="_blank" class="btn btn-secondary">🔗 لینکدین</a>
             <a href="tel:09102161679" class="btn btn-secondary">📞 ۰۹۱۰۲۱۶۱۶۷۹</a>
             <a href="mailto:mr.mohamad.ghalamchi@gmail.com" class="btn btn-secondary">✉️ ایمیل</a>
-            <button onclick="openQR()" class="btn btn-outline">📱 نمایش QR Code واقعی صفحه</button>
         </div>
     </div>
 
@@ -386,29 +343,12 @@
     </div>
 </div>
 
-<div id="qrModal" class="modal" onclick="closeQR(event)">
-    <div class="modal-content">
-        <h3>محمد قلمچی</h3>
-        <p style="font-size:0.84rem;color:#475569;">برای مشاهده رزومه آنلاین اسکن کنید</p>
-        <img id="qrImage" src="" alt="QR Code">
-        <button class="close-btn" onclick="document.getElementById('qrModal').style.display='none'">بستن</button>
-    </div>
-</div>
-
 <script>
     function switchTab(id, btn) {
         document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
         document.getElementById(id).classList.add('active');
         btn.classList.add('active');
-    }
-    function openQR() {
-        const currentUrl = window.location.href;
-        document.getElementById('qrImage').src = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(currentUrl)}`;
-        document.getElementById('qrModal').style.display = 'flex';
-    }
-    function closeQR(e) {
-        if (e.target.id === 'qrModal') document.getElementById('qrModal').style.display = 'none';
     }
 </script>
 </body>
