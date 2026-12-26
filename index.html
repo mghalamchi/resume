@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محمد قلمچی | رزومه کامل و کارت ویزیت دیجیتال</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --card-bg: #1e293b;
+            --accent: #38bdf8;
+            --accent-hover: #0ea5e9;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.75;
+            padding: 20px 15px 48px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            width: 100%;
+            max-width: 680px;
+        }
+        .profile-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 28px 20px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            margin-bottom: 14px;
+        }
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--accent);
+            margin-bottom: 14px;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.25);
+        }
+        h1 {
+            font-size: 1.55rem;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+        .subtitle {
+            color: var(--accent);
+            font-size: 0.94rem;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+        .badges {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 14px;
+            font-size: 0.78rem;
+            color: #cbd5e1;
+        }
+        .badges span {
+            background: #0f172a;
+            border: 1px solid var(--border);
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+        .quick-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 11px 14px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary {
+            background: var(--accent);
+            color: #0f172a;
+            grid-column: span 2;
+        }
+        .btn-primary:hover { background: var(--accent-hover); }
+        .btn-secondary {
+            background: #334155;
+            color: var(--text-main);
+        }
+        .btn-secondary:hover { background: #475569; }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            grid-column: span 2;
+        }
+        .tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 6px;
+            margin-bottom: 14px;
+        }
+        .tab-btn {
+            background: var(--card-bg);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            padding: 8px 14px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .tab-btn.active {
+            background: var(--accent);
+            color: #0f172a;
+            border-color: var(--accent);
+        }
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; }
+        .section {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 14px;
+        }
+        .section h2 {
+            font-size: 1.1rem;
+            color: var(--accent);
+            margin-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 6px;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            font-size: 0.88rem;
+        }
+        .info-item span {
+            color: var(--text-muted);
+            display: block;
+            font-size: 0.78rem;
+        }
+        .job {
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+            border-bottom: 1px dashed var(--border);
+        }
+        .job:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        .job-title { font-weight: 700; font-size: 0.98rem; }
+        .job-meta { font-size: 0.82rem; color: var(--accent); margin-bottom: 8px; }
+        ul.clean-list {
+            padding-right: 18px;
+            font-size: 0.86rem;
+            color: #cbd5e1;
+        }
+        ul.clean-list li { margin-bottom: 5px; }
+        .list-row {
+            padding: 10px 0;
+            border-bottom: 1px dashed var(--border);
+            font-size: 0.88rem;
+        }
+        .list-row:last-child { border-bottom: none; }
+        .muted { color: var(--text-muted); font-size: 0.82rem; }
+        .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+        .tag {
+            background: #0f172a;
+            border: 1px solid var(--border);
+            padding: 5px 11px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: #e2e8f0;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.88);
+            backdrop-filter: blur(4px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+        .modal-content {
+            background: #ffffff;
+            color: #0f172a;
+            padding: 24px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 320px;
+            width: 100%;
+        }
+        .modal-content img {
+            width: 220px;
+            height: 220px;
+            margin: 12px auto;
+            display: block;
+        }
+        .close-btn {
+            margin-top: 12px;
+            background: #0f172a;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="profile-card">
+        <img src="profile.jpg" alt="محمد قلمچی" class="avatar">
+        <h1>محمد قلمچی</h1>
+        <div class="subtitle">کارشناس پشتیبانی سامانه‌ها و عملیات | IT Helpdesk سازمانی</div>
+        <div class="badges">
+            <span>سابقه: حدود ۸ سال</span>
+            <span>حقوق درخواستی: ۳۵–۴۵ میلیون</span>
+            <span>شناسه جاب‌ویژن: J۷-۹۷۳۱۲۲۹۸</span>
+            <span>بروزرسانی: ۳ دی ۱۴۰۵</span>
+        </div>
+        <div class="quick-actions">
+            <a href="resume.pdf" download="Mohammad_Ghalamchi_Resume.pdf" class="btn btn-primary">📄 دانلود فایل PDF رزومه (نسخه کامل)</a>
+            <a href="https://mghalamchi.github.io/MG-potfolio/" target="_blank" class="btn btn-secondary">💼 نمونه‌کارها و پورتفولیو</a>
+            <a href="https://www.linkedin.com/in/mohammadghalamchi" target="_blank" class="btn btn-secondary">🔗 لینکدین</a>
+            <a href="tel:09102161679" class="btn btn-secondary">📞 ۰۹۱۰۲۱۶۱۶۷۹</a>
+            <a href="mailto:mr.mohamad.ghalamchi@gmail.com" class="btn btn-secondary">✉️ ایمیل</a>
+            <button onclick="openQR()" class="btn btn-outline">📱 نمایش QR Code واقعی صفحه</button>
+        </div>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('overview', this)">خلاصه و مشخصات</button>
+        <button class="tab-btn" onclick="switchTab('experience', this)">سوابق شغلی (کامل)</button>
+        <button class="tab-btn" onclick="switchTab('skills', this)">مهارت‌ها و نرم‌افزارها</button>
+        <button class="tab-btn" onclick="switchTab('education', this)">تحصیلات، دوره‌ها و پروژه‌ها</button>
+    </div>
+
+    <!-- تب ۱ -->
+    <div id="overview" class="tab-panel active">
+        <div class="section">
+            <h2>درباره من</h2>
+            <p class="muted" style="color:#cbd5e1;font-size:0.89rem;">
+                کارشناس عملیات سازمانی با حدود ۸ سال سابقه فعالیت در حوزه پشتیبانی شبکه نمایندگی‌ها، ارزیابی عملکرد، برنامه‌ریزی فروش و بهبود فرآیندهای سازمانی. دارای مهارت عملی در نصب و عیب‌یابی سیستم‌عامل Windows، رفع مشکلات سخت‌افزاری و نرم‌افزاری، عیب‌یابی اتصالات شبکه، آشنایی با سامانه تلفنی Issabel VoIP، تدوین و بازنگری دستورالعمل‌های اجرایی امور شعب، ارزیابی و گریدبندی نمایندگی‌ها و طراحی داشبوردهای تعاملی گزارش‌گیری مدیریتی با کمک ابزارهای هوش مصنوعی. دانشجوی مهندسی کامپیوتر علاقه‌مند به توسعه مسیر حرفه‌ای در حوزه پشتیبانی فناوری اطلاعات و زیرساخت.
+            </p>
+        </div>
+        <div class="section">
+            <h2>مشخصات فردی و وضعیت</h2>
+            <div class="info-grid">
+                <div class="info-item"><span>محل سکونت</span>تهران (آزادی - شادمان)</div>
+                <div class="info-item"><span>سن / جنسیت</span>۲۷ سال / مرد</div>
+                <div class="info-item"><span>وضعیت تأهل</span>مجرد</div>
+                <div class="info-item"><span>نظام وظیفه</span>معاف دائم</div>
+                <div class="info-item"><span>تحصیلات</span>کارشناسی مهندسی کامپیوتر (دانشگاه آزاد)</div>
+                <div class="info-item"><span>زبان‌ها</span>ترکی (متوسط) · انگلیسی (پایین‌تر از متوسط) · آلمانی (مقدماتی)</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- تب ۲ -->
+    <div id="experience" class="tab-panel">
+        <div class="section">
+            <h2>سوابق شغلی</h2>
+            <div class="job">
+                <div class="job-title">کارشناس امور شعب | پشتیبانی عملیاتی، ارزیابی عملکرد و توسعه فرآیندها</div>
+                <div class="job-meta">شرکت بازرسی مهندسی ایران | آذر ۱۴۰۲ تا کنون (۳ سال و ۱ ماه) | تهران</div>
+                <ul class="clean-list">
+                    <li>ایفای نقش رابط میان نمایندگی‌ها و واحد فناوری اطلاعات برای بررسی، پیگیری و رفع مشکلات سامانه‌های سازمانی</li>
+                    <li>بررسی اولیه و عیب‌یابی مشکلات کاربران، رفع موارد قابل حل و ارجاع مسائل تخصصی به واحد IT</li>
+                    <li>راهنمایی و پشتیبانی کاربران در استفاده از سامانه ها و فرآیندهای سازمانی</li>
+                    <li>تدوین، مستندسازی و بازنگری دستورالعمل‌های اجرایی مرتبط با واحد امور شعب</li>
+                    <li>ارزیابی عملکرد و گریدبندی نمایندگی‌ها بر اساس شاخص‌های تعیین شده</li>
+                    <li>طراحی و توسعه داشبوردهای تعاملی گزارش‌گیری مدیریتی با بهره‌گیری از ابزارهای هوش مصنوعی</li>
+                    <li>شناسایی نقاط ضعف عملیاتی، ارائه پیشنهادهای اصلاحی و هماهنگی با واحدهای مختلف سازمان</li>
+                </ul>
+            </div>
+            <div class="job">
+                <div class="job-title">کارشناس برنامه‌ریزی و توسعه فروش</div>
+                <div class="job-meta">شرکت سلامتکده تامین‌یاب بوعلی | فروردین ۱۴۰۰ تا آذر ۱۴۰۲ (۲ سال و ۸ ماه) | تهران</div>
+                <ul class="clean-list">
+                    <li>مدیریت عملیاتی سامانه تلفنی Issabel VoIP شامل تعریف و مدیریت حساب‌ها، داخلی‌ها، دسترسی‌ها و گزارش تماس‌ها</li>
+                    <li>ایجاد، مدیریت و به‌روزرسانی پایگاه دانش و محتوای آموزشی کارشناسان فروش</li>
+                    <li>استخراج، پالایش، یکپارچه‌سازی و دسته‌بندی اطلاعات متقاضیان از خروجی کمپین‌های پیامکی در Excel</li>
+                    <li>سازمان‌دهی و تخصیص هدفمند اطلاعات متقاضیان به کارشناسان بر اساس ظرفیت و سوابق</li>
+                    <li>تهیه و ارسال پیامک‌های پیگیری هدفمند و پایش مستمر و ساعتی عملکرد کارشناسان فروش</li>
+                    <li>هدف‌گذاری، طراحی مشوق‌های کوتاه‌مدت، ارزیابی کیفیت کمپین‌ها و تهیه گزارش‌های مدیریتی</li>
+                    <li>مشارکت در آموزش و همکاری در عملیات اداری فروش و لجستیک (کنترل مغایرت موجودی، بسته‌بندی و ارسال)</li>
+                </ul>
+            </div>
+            <div class="job">
+                <div class="job-title">کارشناس فروش و اداری فروش</div>
+                <div class="job-meta">شرکت سلامتکده تامین‌یاب بوعلی | تیر ۱۳۹۸ تا اسفند ۱۳۹۹ (۱ سال و ۸ ماه) | تهران</div>
+                <ul class="clean-list">
+                    <li>برقراری تماس با متقاضیان، مشاوره، پیگیری درخواست‌ها و پاسخگویی به سؤالات محصولات</li>
+                    <li>شناسایی نیازهای مشتریان، معرفی محصولات و ثبت/پیگیری اطلاعات در فرآیند فروش</li>
+                </ul>
+            </div>
+            <div class="job">
+                <div class="job-title">کارشناس فروش و بازاریابی تلفنی</div>
+                <div class="job-meta">شرکت خدمات بیمه درمان تکمیلی دندانپزشکی حامیان سلامت | مرداد تا اسفند ۱۳۹۷ (۷ ماه) | تهران</div>
+                <ul class="clean-list">
+                    <li>بازاریابی و فروش تلفنی کارت خدمات بیمه درمان تکمیلی دندانپزشکی، مذاکره و متقاعدسازی مشتریان</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- تب ۳ -->
+    <div id="skills" class="tab-panel">
+        <div class="section">
+            <h2>سطح نرم‌افزارها و ابزارها</h2>
+            <div class="list-row"><strong>متوسط:</strong> Microsoft Word, Excel, Access, PowerPoint, Visio, Outlook · چارگون</div>
+            <div class="list-row"><strong>مقدماتی:</strong> Server Virtualization (ESX, VMware) · Windows Server · Bizagi · Python · Active Directory</div>
+        </div>
+        <div class="section">
+            <h2>مهارت‌های تکمیلی و فنی</h2>
+            <div class="tags">
+                <span class="tag">عیب‌یابی و حل مسئله</span>
+                <span class="tag">تدوین دستورالعمل و SOP</span>
+                <span class="tag">مستندسازی و گزارش‌دهی</span>
+                <span class="tag">مدیریت همزمان چند وظیفه</span>
+                <span class="tag">استفاده هدفمند از AI</span>
+                <span class="tag">مدیریت شبکه نمایندگی‌ها</span>
+                <span class="tag">گریدبندی و ارزیابی عملکرد</span>
+                <span class="tag">CRM و پیگیری اصلاحی</span>
+                <span class="tag">Issabel VoIP</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- تب ۴ -->
+    <div id="education" class="tab-panel">
+        <div class="section">
+            <h2>تحصیلات</h2>
+            <div class="list-row">
+                <strong>کارشناسی مهندسی کامپیوتر</strong> — دانشگاه آزاد اسلامی
+                <div class="muted">در حال تحصیل از ۱۳۹۸ · معدل: ۱۵</div>
+            </div>
+        </div>
+        <div class="section">
+            <h2>دوره‌های آموزشی</h2>
+            <div class="list-row">
+                <strong>HelpDesk (سخت‌افزار، A+، شبکه، Windows، BIOS، VoIP، VMware)</strong>
+                <div class="muted">مجموعه آموزشی کافه آموزش · ۶۵ ساعت</div>
+            </div>
+            <div class="list-row">
+                <strong>برنامه‌نویسی Python</strong>
+                <div class="muted">خودآموز (Self-study) · ۱۴۰۵ · بدون گواهی‌نامه (در حال یادگیری)</div>
+            </div>
+        </div>
+        <div class="section">
+            <h2>پروژه‌ها و تجربیات آکادمیک</h2>
+            <div class="list-row">
+                <strong>طراحی و توسعه داشبوردهای تعاملی با کمک AI</strong>
+                <div class="muted">به‌کارگیری هوش مصنوعی در تحقیق، تحلیل داده، حل مسائل سازمانی و ساخت ابزارها/داشبوردهای تحت وب</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="qrModal" class="modal" onclick="closeQR(event)">
+    <div class="modal-content">
+        <h3>محمد قلمچی</h3>
+        <p style="font-size:0.84rem;color:#475569;">برای مشاهده رزومه آنلاین اسکن کنید</p>
+        <img id="qrImage" src="" alt="QR Code">
+        <button class="close-btn" onclick="document.getElementById('qrModal').style.display='none'">بستن</button>
+    </div>
+</div>
+
+<script>
+    function switchTab(id, btn) {
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        btn.classList.add('active');
+    }
+    function openQR() {
+        const currentUrl = window.location.href;
+        document.getElementById('qrImage').src = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(currentUrl)}`;
+        document.getElementById('qrModal').style.display = 'flex';
+    }
+    function closeQR(e) {
+        if (e.target.id === 'qrModal') document.getElementById('qrModal').style.display = 'none';
+    }
+</script>
+</body>
+</html>
